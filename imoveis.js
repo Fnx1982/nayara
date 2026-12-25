@@ -8,7 +8,21 @@
    3. Cole entre os colchetes [ ] lá embaixo e troque os dados.
 
    MODELO:
-
+  {
+    id: "winter-garden-01",
+    publicado: true,
+    categoria: "venda",
+    cidade: "Winter Garden",
+    titulo: "Casa com piscina perto do lago",
+    titulo_en: "Pool home near the lake",
+    preco: 450000,
+    quartos: 4,
+    banheiros: 2.5,
+    area_sqft: 2150,
+    fotos: ["winter-garden-01-a.jpg"],
+    descricao: "Texto em português.",
+    descricao_en: "Text in English.",
+  },
   {
     id: "winter-garden-01",
     publicado: true,
