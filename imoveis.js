@@ -1,20 +1,20 @@
 window.IMOVEIS = [
   // ↓↓↓ COLE CADA CASA NOVA AQUI, LOGO ABAIXO DESTA LINHA ↓↓↓
 
-  {
-    id: "teste-01",
+   {
+    id: "teste-02",
     publicado: true,
-    categoria: "venda",
-    cidade: "Winter Garden",
-    titulo: "CASA DE TESTE",
-    titulo_en: "TEST HOME",
-    preco: 450000,
-    quartos: 4,
-    banheiros: 2.5,
-    area_sqft: 2150,
-    fotos: ["teste-01-a.webp", "teste-01-b.webp"],
-    descricao: "Texto em português.",
-    descricao_en: "Text in English.",
+    categoria: "aluguel",
+    cidade: "Orlando",
+    titulo: "SEGUNDA CASA DE TESTE",
+    titulo_en: "SECOND TEST HOME",
+    preco: 2400,
+    quartos: 3,
+    banheiros: 2,
+    area_sqft: 1600,
+    fotos: ["teste-01-b.webp"],
+    descricao: "Teste de aluguel.",
+    descricao_en: "Rental test.",
   },
 
 ];
