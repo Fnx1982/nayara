@@ -1,0 +1,3 @@
+Coloque aqui as fotos dos imóveis (.jpg ou .webp).
+Nomes sem espaço e sem acento. Exemplo: winter-garden-01-a.jpg
+Ideal: foto na horizontal, até 1600 px de largura e menos de 500 KB.

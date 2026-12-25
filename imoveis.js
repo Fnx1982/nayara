@@ -1,43 +1,32 @@
-/* ================================================================
-   CADASTRO DE IMÓVEIS — este é o único arquivo que você edita
-   para adicionar, alterar ou tirar uma casa do site.
+window.IMOVEIS = [
+  // ↓↓↓ COLE CADA CASA NOVA AQUI, LOGO ABAIXO DESTA LINHA ↓↓↓
 
+  {
+    id: "teste-01",
+    publicado: true,
+    categoria: "venda",
+    cidade: "Winter Garden",
+    titulo: "CASA DE TESTE",
+    titulo_en: "TEST HOME",
+    preco: 450000,
+    quartos: 4,
+    banheiros: 2.5,
+    area_sqft: 2150,
+    fotos: ["teste-01-a.webp", "teste-01-b.webp"],
+    descricao: "Texto em português.",
+    descricao_en: "Text in English.",
+  },
+
+];
+
+/* ================================================================
    COMO ADICIONAR UMA CASA
    1. Suba as fotos na pasta "fotos".
-   2. Copie o MODELO abaixo (do { até o },).
-   3. Cole entre os colchetes [ ] lá embaixo e troque os dados.
+   2. Copie o bloco de uma casa lá de cima, do { até o },
+   3. Cole logo abaixo da linha "COLE CADA CASA NOVA AQUI".
+   4. Troque os dados, principalmente o id e as fotos.
 
-   MODELO:
-  {
-    id: "winter-garden-01",
-    publicado: true,
-    categoria: "venda",
-    cidade: "Winter Garden",
-    titulo: "Casa com piscina perto do lago",
-    titulo_en: "Pool home near the lake",
-    preco: 450000,
-    quartos: 4,
-    banheiros: 2.5,
-    area_sqft: 2150,
-    fotos: ["winter-garden-01-a.jpg"],
-    descricao: "Texto em português.",
-    descricao_en: "Text in English.",
-  },
-  {
-    id: "winter-garden-01",
-    publicado: true,
-    categoria: "venda",
-    cidade: "Winter Garden",
-    titulo: "Casa com piscina perto do lago",
-    titulo_en: "Pool home near the lake",
-    preco: 450000,
-    quartos: 4,
-    banheiros: 2.5,
-    area_sqft: 2150,
-    fotos: ["winter-garden-01-a.jpg", "winter-garden-01-b.jpg"],
-    descricao: "Texto em português.",
-    descricao_en: "Text in English.",
-  },
+   Daqui para baixo é só explicação: nada colado aqui aparece no site.
 
    REGRAS
    - id: único para cada casa, sem espaço e sem acento.
@@ -53,9 +42,3 @@
    - aspas dentro do texto: use aspas simples ' no lugar de ".
    - para esconder sem apagar: publicado: false
    ================================================================ */
-
-window.IMOVEIS = [
-
-  // cole as casas aqui
-
-];

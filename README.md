@@ -16,7 +16,7 @@ Site estático (HTML, CSS e JavaScript), publicado pelo GitHub Pages em https://
 
 1. Abra a pasta `fotos`, clique em **Add file > Upload files**, envie as fotos e confirme em **Commit changes**.
 2. Abra `imoveis.js` e clique no lápis.
-3. Copie o modelo do começo do arquivo, cole entre `[` e `]` e troque os dados.
+3. Copie o bloco de uma casa, do `{` ao `},`, cole abaixo da linha "COLE CADA CASA NOVA AQUI" e troque os dados.
 4. Clique em **Commit changes**. O site atualiza em alguns minutos.
 
 ## Tirar uma casa
