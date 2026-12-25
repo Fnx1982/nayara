@@ -1,5 +1,6 @@
 // Idioma, menu e formulário de contato.
 const WHATSAPP = 'https://wa.me/17329008293';
+const EMAIL = 'nayarahomesorlando@gmail.com';
 const $ = id => document.getElementById(id);
 let lang = 'pt';
 try { if (localStorage.getItem('nayara-language') === 'en') lang = 'en'; } catch {}
@@ -19,7 +20,7 @@ function setLanguage(next) {
     $(id).setAttribute('aria-pressed', String(lang === id));
   }
   try { localStorage.setItem('nayara-language', lang); } catch {}
-  if ($('preview')?.classList.contains('show')) prepareMessage();
+  if ($('status')) $('status').textContent = '';
   document.dispatchEvent(new Event('idioma'));
 }
 
@@ -34,32 +35,39 @@ $('navlinks').querySelectorAll('a').forEach(a => a.addEventListener('click', () 
   $('menu').setAttribute('aria-expanded', 'false');
 }));
 
-function prepareMessage() {
-  const name = $('name').value.trim(), goal = t($('goal').value), msg = $('message').value.trim();
-  const message = (lang === 'pt'
-    ? `Olá, Nayara! Meu nome é ${name}. Tenho interesse em: ${goal}.`
-    : `Hi, Nayara! My name is ${name}. I am interested in: ${goal}.`) + (msg ? '\n\n' + msg : '');
-  $('sendWhatsApp').href = WHATSAPP + '?text=' + encodeURIComponent(message);
-  $('preview').textContent = message;
-  $('preview').classList.add('show');
-  $('copy').hidden = false;
-  $('status').textContent = t('ready');
+function buildMessage() {
+  const value = id => $(id).value.trim();
+  const goal = t($('goal').value), pt = lang === 'pt';
+  const contact = [
+    value('email') && `${pt ? 'E-mail' : 'Email'}: ${value('email')}`,
+    value('phone') && `WhatsApp: ${value('phone')}`,
+  ].filter(Boolean).join('\n');
+  return [
+    pt ? `Olá, Nayara! Meu nome é ${value('name')}. Tenho interesse em: ${goal}.`
+       : `Hi, Nayara! My name is ${value('name')}. I am interested in: ${goal}.`,
+    value('message'),
+    contact,
+  ].filter(Boolean).join('\n\n');
 }
 
 if ($('contactForm')) {
-  $('contactForm').addEventListener('submit', e => { e.preventDefault(); prepareMessage(); $('preview').focus(); });
-  $('contactForm').addEventListener('input', () => { if ($('preview').classList.contains('show')) prepareMessage(); });
-  $('copy').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText($('preview').textContent);
-      $('status').textContent = t('copied');
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents($('preview'));
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      $('status').textContent = t('copyFailed');
+  $('name').addEventListener('input', () => $('name').setCustomValidity(''));
+  $('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    // "required" aceita só espaços; aqui não.
+    if (!$('name').value.trim()) {
+      $('name').setCustomValidity(t('nameMissing'));
+      $('name').reportValidity();
+      return;
+    }
+    const text = encodeURIComponent(buildMessage().replace(/\r?\n/g, '\r\n'));
+    if (e.submitter?.value === 'email') {
+      const subject = encodeURIComponent(`${lang === 'pt' ? 'Contato pelo site' : 'Website inquiry'}: ${$('name').value.trim()}`);
+      location.href = `mailto:${EMAIL}?subject=${subject}&body=${text}`;
+      $('status').textContent = t('openedEmail');
+    } else {
+      window.open(`${WHATSAPP}?text=${text}`, '_blank', 'noopener,noreferrer');
+      $('status').textContent = t('openedWhats');
     }
   });
 }
